@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "manifest_version": "1.0.0",
+  "released_at": "2026-12-01T00:00:00Z",
+  "min_app_version": "1.0.0",
+  "economy": {
+    "chill_points": {
+      "base_per_log": 10,
+      "max_rewarded_logs_per_day": 2,
+      "streak_multipliers": [
+        { "min_day": 1, "max_day": 6, "multiplier": 1.0 },
+        { "min_day": 7, "max_day": 13, "multiplier": 1.2 },
+        { "min_day": 14, "max_day": 29, "multiplier": 1.35 },
+        { "min_day": 30, "max_day": null, "multiplier": 1.5 }
+      ],
+      "habitat_unlock_thresholds": [
+        { "slot": 1, "cp_required": 10, "choice_count": 3, "note": "Day 1 onboarding companion" },
+        { "slot": 2, "cp_required": 30, "choice_count": 3, "note": "~Day 3" },
+        { "slot": 3, "cp_required": 75, "choice_count": 3, "note": "~Day 7" },
+        { "slot": 4, "cp_required": 155, "choice_count": 3, "note": "~Day 13 (4 in first 2 weeks)" },
+        { "slot": 5, "cp_required": 375, "choice_count": 3, "note": "~Day 28" },
+        { "slot": 6, "cp_required": 595, "choice_count": 3, "note": "~Day 43" },
+        { "slot": 7, "cp_required": 815, "choice_count": 3, "note": "~Day 58" },
+        { "slot": 8, "cp_required": 1035, "choice_count": 3, "note": "~Day 73 (launch cap)" },
+        { "slot": 9, "cp_required": 1255, "choice_count": 3, "note": "Post-launch wave 2" },
+        { "slot": 10, "cp_required": 1475, "choice_count": 3, "note": "Post-launch wave 2" },
+        { "slot": 11, "cp_required": 1695, "choice_count": 2, "note": "2 remaining in pool" },
+        { "slot": 12, "cp_required": 1915, "choice_count": 1, "note": "Final Friend Arrives finale" }
+      ]
+    },
+    "coins": {
+      "daily_drip": 10,
+      "rolling_30d_cycle_length": 30,
+      "rolling_milestones": [
+        { "day_in_cycle": 7, "coins": 25, "grant_freeze": true },
+        { "day_in_cycle": 14, "coins": 50, "grant_freeze": true },
+        { "day_in_cycle": 30, "coins": 125, "grant_freeze": true }
+      ],
+      "freeze_return_bonus": { "min": 15, "max": 20 },
+      "companion_gift": {
+        "daily_chance": 0.15,
+        "min_coins": 10,
+        "max_coins": 20
+      }
+    },
+    "streak_freeze": {
+      "max_held": 2,
+      "auto_consume_on_missed_day": true
+    }
+  },
+  "recap_triggers": {
+    "weekly": {
+      "min_logged_days": 3,
+      "preferred_weekday": "sunday",
+      "preferred_local_hour": 19
+    },
+    "throwback_30d": {
+      "min_days_ago": 28,
+      "max_days_ago": 32,
+      "require_same_hobby": true
+    },
+    "milestone_days": [7, 14, 30, 60, 100]
+  },
+  "media_limits": {
+    "video_max_seconds": 30,
+    "video_max_height_px": 720,
+    "photo_max_dimension_px": 1920
+  },
+  "default_units": ["pages", "minutes", "km", "reps"],
+  "rive_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+  "habitats": [
+    {
+      "id": "sunlit_greenhouse",
+      "name": "Sunlit Greenhouse",
+      "art_style": "paper_toon",
+      "tagline": "Warm tea, dappled rain, and slow afternoons.",
+      "palette": {
+        "bg": "#FAF6F0",
+        "primary": "#9DB5A2",
+        "accent": "#C67B5C",
+        "text": "#3A322C"
+      },
+      "core_set_size": 12,
+      "launch_available_count": 8,
+      "max_ambient_background_friends": 2,
+      "starter_theme_id": "theme_greenhouse_day",
+      "completion_reward": {
+        "theme_id": "theme_greenhouse_golden_master",
+        "keepsake_seal_id": "seal_sunlit_greenhouse"
+      },
+      "companions": [
+        {
+          "id": "comp_yuzu",
+          "name": "Yuzu",
+          "species": "Capybara",
+          "personality": "unbothered",
+          "flavor_text": "Believes every slow day is a good day.",
+          "rive_asset": "assets/rive/companions/yuzu.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Rainy afternoon, huh? Take it easy today.",
+              "Just soaking up a bit of sun. What are you up to?"
+            ],
+            "after_log": [
+              "That looked really peaceful. Glad you showed up.",
+              "Another cozy moment saved. No rush for the next one."
+            ],
+            "recap_ready": [
+              "Your cozy week recap is ready whenever you want a peek."
+            ],
+            "comeback_warm": [
+              "Hey, you're back! The tea's still warm whenever you're ready."
+            ]
+          }
+        },
+        {
+          "id": "comp_matcha",
+          "name": "Matcha",
+          "species": "Frog",
+          "personality": "thoughtful",
+          "flavor_text": "Brews chamomile whenever it rains.",
+          "rive_asset": "assets/rive/companions/matcha.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Kettle's almost ready. Any tiny hobby plans today?",
+              "Good to see you! The ferns grew a millimeter."
+            ],
+            "after_log": [
+              "Cheers to showing up! Sip, breathe, repeat."
+            ],
+            "recap_ready": [
+              "I tucked your week into a neat little postcard for you."
+            ],
+            "comeback_warm": [
+              "Missed your company — let's ease back in slowly."
+            ]
+          }
+        },
+        {
+          "id": "comp_mochi",
+          "name": "Mochi",
+          "species": "Tabby Cat",
+          "personality": "sleepy",
+          "flavor_text": "Professional sunbeam locator since 2026.",
+          "rive_asset": "assets/rive/companions/mochi.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "Found the warmest spot on the sill. Pull up a chair.",
+              "Purr... five minutes of a hobby beats zero, right?"
+            ],
+            "after_log": [
+              "Nicely done. Now you've earned a good stretch."
+            ],
+            "recap_ready": [
+              "Look what you put together this week — pretty neat."
+            ],
+            "comeback_warm": [
+              "I kept your sunbeam warm while you were away."
+            ]
+          }
+        },
+        {
+          "id": "comp_bramble",
+          "name": "Bramble",
+          "species": "Hedgehog",
+          "personality": "bookish",
+          "flavor_text": "Always halfway through a mystery novel.",
+          "rive_asset": "assets/rive/companions/bramble.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Just dog-eared my page. What chapter are you on today?"
+            ],
+            "after_log": [
+              "Another entry in the story. I love watching it grow."
+            ],
+            "recap_ready": [
+              "Your weekly chapter is ready to flip through!"
+            ],
+            "comeback_warm": [
+              "Every good book has a quiet pause. Welcome back."
+            ]
+          }
+        },
+        {
+          "id": "comp_pip",
+          "name": "Pip",
+          "species": "Red Panda",
+          "personality": "curious",
+          "flavor_text": "Collects pressed leaves and half-finished sketches.",
+          "rive_asset": "assets/rive/companions/pip.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Ooh, what are we tinkering with today?"
+            ],
+            "after_log": [
+              "Yes!! Love seeing you make time for that."
+            ],
+            "recap_ready": [
+              "I pinned all your best moments into a recap!"
+            ],
+            "comeback_warm": [
+              "Hey friend! Ready for a tiny spark today?"
+            ]
+          }
+        },
+        {
+          "id": "comp_koji",
+          "name": "Koji",
+          "species": "Shiba Inu",
+          "personality": "loyal",
+          "flavor_text": "Quietly proud of every tiny win you log.",
+          "rive_asset": "assets/rive/companions/koji.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "Tail's wagging already. Ready when you are!"
+            ],
+            "after_log": [
+              "Good job showing up today. Proud of you."
+            ],
+            "recap_ready": [
+              "Brought you your weekly recap — fresh off the press."
+            ],
+            "comeback_warm": [
+              "Waited right by the door for you. No pressure at all."
+            ]
+          }
+        },
+        {
+          "id": "comp_clover",
+          "name": "Clover",
+          "species": "Lop Bunny",
+          "personality": "gentle",
+          "flavor_text": "Waters the herbs and hums lo-fi chords.",
+          "rive_asset": "assets/rive/companions/clover.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "The basil smells great today. Take a slow breath."
+            ],
+            "after_log": [
+              "Little by little, everything blooms."
+            ],
+            "recap_ready": [
+              "Your week bloomed nicely — want to see?"
+            ],
+            "comeback_warm": [
+              "Even resting soil is growing. Welcome back."
+            ]
+          }
+        },
+        {
+          "id": "comp_pebble",
+          "name": "Pebble",
+          "species": "Tortoise",
+          "personality": "patient",
+          "flavor_text": "Never in a hurry, always arrives.",
+          "rive_asset": "assets/rive/companions/pebble.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "Slow and steady wins the calmest day."
+            ],
+            "after_log": [
+              "One unhurried step forward. That's the secret."
+            ],
+            "recap_ready": [
+              "Look how far those steady steps carried you."
+            ],
+            "comeback_warm": [
+              "Good things take their time. Glad you're here."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "moonlit_pond",
+      "name": "Moonlit Pond",
+      "art_style": "painterly_atmospheric",
+      "tagline": "Fireflies, quiet ripples, and lantern light.",
+      "palette": {
+        "bg": "#1F263B",
+        "primary": "#7EA39C",
+        "accent": "#E09F67",
+        "text": "#F5EFE6"
+      },
+      "core_set_size": 12,
+      "launch_available_count": 8,
+      "max_ambient_background_friends": 2,
+      "starter_theme_id": "theme_pond_night",
+      "completion_reward": {
+        "theme_id": "theme_pond_starlight_master",
+        "keepsake_seal_id": "seal_moonlit_pond"
+      },
+      "companions": [
+        {
+          "id": "comp_luma",
+          "name": "Luma",
+          "species": "River Otter",
+          "personality": "serene",
+          "flavor_text": "Carries a favorite smooth pebble everywhere.",
+          "rive_asset": "assets/rive/companions/luma.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Slow evening? Even five quiet minutes counts. What felt good today?",
+              "The water's super calm tonight. Glad you stopped by."
+            ],
+            "after_log": [
+              "Dropped a little ripple into the pond. Lovely work."
+            ],
+            "recap_ready": [
+              "Your weekly ripples are ready to watch back."
+            ],
+            "comeback_warm": [
+              "Drifting back in? I saved you a quiet spot on the dock."
+            ]
+          }
+        },
+        {
+          "id": "comp_vesper",
+          "name": "Vesper",
+          "species": "Barn Owl",
+          "personality": "wise",
+          "flavor_text": "Keeps the dock lantern lit for night owls.",
+          "rive_asset": "assets/rive/companions/vesper.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "Lantern's lit. Unwinding with a hobby tonight?"
+            ],
+            "after_log": [
+              "A quiet victory under the moonlight."
+            ],
+            "recap_ready": [
+              "I gathered your week's highlights by lantern light."
+            ],
+            "comeback_warm": [
+              "The lantern never went out. Welcome back."
+            ]
+          }
+        },
+        {
+          "id": "comp_mizu",
+          "name": "Mizu",
+          "species": "Axolotl",
+          "personality": "cheerful",
+          "flavor_text": "Smiles at fireflies and celebrates tiny wins.",
+          "rive_asset": "assets/rive/companions/mizu.riv",
+          "supported_sockets": ["head_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Hi!! The lily pads are extra comfy tonight."
+            ],
+            "after_log": [
+              "Yay!! That totally deserves a happy wiggle."
+            ],
+            "recap_ready": [
+              "Ooh, your weekly recap is glowing and ready!"
+            ],
+            "comeback_warm": [
+              "You're here! That's already my favorite part of the night."
+            ]
+          }
+        },
+        {
+          "id": "comp_sora",
+          "name": "Sora",
+          "species": "Koi",
+          "personality": "graceful",
+          "flavor_text": "Draws slow figure-eights beneath the moon.",
+          "rive_asset": "assets/rive/companions/sora.riv",
+          "supported_sockets": ["head_socket"],
+          "dialogue": {
+            "greetings": [
+              "Follow your own current tonight."
+            ],
+            "after_log": [
+              "Smooth and steady. Beautiful rhythm."
+            ],
+            "recap_ready": [
+              "A week of gentle currents, ready to revisit."
+            ],
+            "comeback_warm": [
+              "The pond always welcomes you back."
+            ]
+          }
+        },
+        {
+          "id": "comp_kumo",
+          "name": "Kumo",
+          "species": "Tanuki",
+          "personality": "cozy",
+          "flavor_text": "Roasts sweet potatoes near the reeds.",
+          "rive_asset": "assets/rive/companions/kumo.riv",
+          "supported_sockets": ["head_socket", "neck_socket", "held_prop_socket"],
+          "dialogue": {
+            "greetings": [
+              "Pull up a cushion — what's on your mind tonight?"
+            ],
+            "after_log": [
+              "Cozy effort! You deserve a warm snack."
+            ],
+            "recap_ready": [
+              "Your week's story is warm and ready."
+            ],
+            "comeback_warm": [
+              "Missed our fireside chats. Take it slow tonight."
+            ]
+          }
+        },
+        {
+          "id": "comp_puddle",
+          "name": "Puddle",
+          "species": "Duckling",
+          "personality": "playful",
+          "flavor_text": "Naps on the biggest lily pad after dusk.",
+          "rive_asset": "assets/rive/companions/puddle.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "Quack — ready for a cozy little session?"
+            ],
+            "after_log": [
+              "Splash! Another cozy day in the books."
+            ],
+            "recap_ready": [
+              "Come see what we did this week!"
+            ],
+            "comeback_warm": [
+              "Paddle back in whenever you're ready!"
+            ]
+          }
+        },
+        {
+          "id": "comp_flicker",
+          "name": "Flicker",
+          "species": "Firefly",
+          "personality": "dreamy",
+          "flavor_text": "Hums softly when you're in flow state.",
+          "rive_asset": "assets/rive/companions/flicker.riv",
+          "supported_sockets": ["head_socket"],
+          "dialogue": {
+            "greetings": [
+              "A tiny spark is all it takes tonight."
+            ],
+            "after_log": [
+              "Glowing a little brighter after that one."
+            ],
+            "recap_ready": [
+              "Look at all the sparks you collected this week."
+            ],
+            "comeback_warm": [
+              "Still glowing right here for you."
+            ]
+          }
+        },
+        {
+          "id": "comp_reed",
+          "name": "Reed",
+          "species": "Heron",
+          "personality": "calm",
+          "flavor_text": "Watches reflections without checking the clock.",
+          "rive_asset": "assets/rive/companions/reed.riv",
+          "supported_sockets": ["head_socket", "neck_socket"],
+          "dialogue": {
+            "greetings": [
+              "No clock watching here. Just enjoy the moment."
+            ],
+            "after_log": [
+              "Stillness and focus — well spent."
+            ],
+            "recap_ready": [
+              "Time to reflect on your week."
+            ],
+            "comeback_warm": [
+              "A quiet pause is part of the rhythm."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "theme_greenhouse_day",
+      "habitat_id": "sunlit_greenhouse",
+      "name": "Sunlit Greenhouse",
+      "category": "starter",
+      "coin_price": 0,
+      "rive_asset": "assets/rive/themes/greenhouse_day.riv"
+    },
+    {
+      "id": "theme_greenhouse_sunset",
+      "habitat_id": "sunlit_greenhouse",
+      "name": "Greenhouse · Sunset",
+      "category": "variant",
+      "base_theme_id": "theme_greenhouse_day",
+      "coin_price": 100,
+      "rive_asset": "assets/rive/themes/greenhouse_sunset.riv"
+    },
+    {
+      "id": "theme_rainy_tea_room",
+      "habitat_id": "sunlit_greenhouse",
+      "name": "Rainy Tea Room",
+      "category": "full",
+      "coin_price": 250,
+      "rive_asset": "assets/rive/themes/rainy_tea_room.riv"
+    },
+    {
+      "id": "theme_greenhouse_golden_master",
+      "habitat_id": "sunlit_greenhouse",
+      "name": "Golden Hour Conservatory",
+      "category": "completion_reward",
+      "coin_price": null,
+      "rive_asset": "assets/rive/themes/greenhouse_golden_master.riv"
+    },
+    {
+      "id": "theme_pond_night",
+      "habitat_id": "moonlit_pond",
+      "name": "Moonlit Pond",
+      "category": "starter",
+      "coin_price": 0,
+      "rive_asset": "assets/rive/themes/pond_night.riv"
+    },
+    {
+      "id": "theme_pond_dawn",
+      "habitat_id": "moonlit_pond",
+      "name": "Pond · Misty Dawn",
+      "category": "variant",
+      "base_theme_id": "theme_pond_night",
+      "coin_price": 100,
+      "rive_asset": "assets/rive/themes/pond_dawn.riv"
+    },
+    {
+      "id": "theme_lantern_teahouse",
+      "habitat_id": "moonlit_pond",
+      "name": "Lantern Teahouse",
+      "category": "full",
+      "coin_price": 250,
+      "rive_asset": "assets/rive/themes/lantern_teahouse.riv"
+    },
+    {
+      "id": "theme_pond_starlight_master",
+      "habitat_id": "moonlit_pond",
+      "name": "Starlight Reflection",
+      "category": "completion_reward",
+      "coin_price": null,
+      "rive_asset": "assets/rive/themes/pond_starlight_master.riv"
+    }
+  ],
+  "accessories": [
+    {
+      "id": "acc_knit_beanie",
+      "name": "Knit Beanie",
+      "socket": "head_socket",
+      "coin_price": 35,
+      "rive_asset": "assets/rive/accessories/knit_beanie.riv"
+    },
+    {
+      "id": "acc_plaid_scarf",
+      "name": "Plaid Scarf",
+      "socket": "neck_socket",
+      "coin_price": 35,
+      "rive_asset": "assets/rive/accessories/plaid_scarf.riv"
+    },
+    {
+      "id": "acc_matcha_cup",
+      "name": "Matcha Cup",
+      "socket": "held_prop_socket",
+      "coin_price": 40,
+      "rive_asset": "assets/rive/accessories/matcha_cup.riv"
+    },
+    {
+      "id": "acc_round_glasses",
+      "name": "Round Glasses",
+      "socket": "head_socket",
+      "coin_price": 45,
+      "rive_asset": "assets/rive/accessories/round_glasses.riv"
+    },
+    {
+      "id": "acc_paper_lantern",
+      "name": "Mini Lantern",
+      "socket": "held_prop_socket",
+      "coin_price": 50,
+      "rive_asset": "assets/rive/accessories/mini_lantern.riv"
+    }
+  ],
+  "wallpaper_styles": [
+    {
+      "id": "wp_minimal_prompt",
+      "name": "Cozy Prompt",
+      "prompt_text": "What are you enjoying today?",
+      "coin_price": 0
+    },
+    {
+      "id": "wp_polaroid_frame",
+      "name": "Warm Polaroid",
+      "prompt_text": "One quiet moment at a time.",
+      "coin_price": 75
+    },
+    {
+      "id": "wp_lofi_clock",
+      "name": "Lo-Fi Desk",
+      "prompt_text": "Slow days count too.",
+      "coin_price": 100
+    }
+  ],
+  "iap_coin_packs": [
+    { "sku": "coins_pack_small", "coins": 150, "display_tier": "small" },
+    { "sku": "coins_pack_medium", "coins": 400, "display_tier": "medium" },
+    { "sku": "coins_pack_large", "coins": 1000, "display_tier": "large" }
+  ]
+}
