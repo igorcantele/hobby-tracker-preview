@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": 3,
+  "catalogVersion": "2.2.0",
+  "description": "Centralized single source of truth for all 3D Animal Crossing characters, appearance specs, environments, themes, items, articulated actions, routine loop patterns, and two-tier (event-driven + random/cute) common & per-character dialogue pools.",
+  "dialoguePoolMeta": {
+    "event_streak": {
+      "label": "Streak Milestone",
+      "level": "event",
+      "badge": "🔥 Streak",
+      "description": "Triggered when the user keeps or extends a multi-day streak. Supports {streak} and {hobby}."
+    },
+    "event_activity_logged": {
+      "label": "Activity Logged",
+      "level": "event",
+      "badge": "✨ Logged",
+      "description": "Triggered right after logging a hobby moment. Supports {hobby} and {streak}."
+    },
+    "event_reminder": {
+      "label": "Gentle Daily Reminder",
+      "level": "event",
+      "badge": "🔔 Reminder",
+      "description": "Soft, zero-pressure nudge when visiting before logging today. Supports {streak}."
+    },
+    "event_recap_ready": {
+      "label": "Weekly Recap Ready",
+      "level": "event",
+      "badge": "📖 Recap",
+      "description": "Triggered when a weekly hobby recap is ready to view."
+    },
+    "event_welcome_back": {
+      "label": "Welcome Back",
+      "level": "event",
+      "badge": "☀️ Welcome",
+      "description": "Triggered when opening a habitat after already checking in today."
+    },
+    "event_milestone": {
+      "label": "Unlock & Milestone",
+      "level": "event",
+      "badge": "🎉 Milestone",
+      "description": "Triggered when unlocking a companion, theme, or room milestone."
+    },
+    "random_cute": {
+      "label": "Cute Random Thoughts",
+      "level": "random",
+      "badge": "💭 Cozy",
+      "description": "Adorable unprompted thoughts that pop up organically while hanging out."
+    },
+    "greeting": {
+      "label": "Casual Hello",
+      "level": "random",
+      "badge": "👋 Hello",
+      "description": "Spoken when switching to or greeting a companion."
+    },
+    "tap": {
+      "label": "Tap / Head Pat",
+      "level": "random",
+      "badge": "💛 Pet",
+      "description": "Spoken when tapping a character in the 3D scene."
+    },
+    "sippingTea": { "label": "Action · Sipping Tea", "level": "random", "badge": "🍵 Tea" },
+    "wateringPlant": { "label": "Action · Watering Plant", "level": "random", "badge": "🪴 Plants" },
+    "napping": { "label": "Action · Napping", "level": "random", "badge": "💤 Nap" },
+    "stretching": { "label": "Action · Stretching", "level": "random", "badge": "🌿 Stretch" },
+    "reading": { "label": "Action · Reading", "level": "random", "badge": "📚 Reading" },
+    "waving": { "label": "Action · Waving", "level": "random", "badge": "👋 Wave" },
+    "stargazing": { "label": "Action · Stargazing", "level": "random", "badge": "✨ Stars" },
+    "daydreaming": { "label": "Action · Daydreaming", "level": "random", "badge": "☁️ Dream" },
+    "happyDance": { "label": "Action · Happy Dance", "level": "random", "badge": "🎵 Dance" }
+  },
+  "actions": {
+    "idle": {
+      "label": "Idle & Look Around",
+      "category": "base",
+      "description": "Soft breathing, subtle ear bounce, blinking, and curious head look-around."
+    },
+    "walking": {
+      "label": "Walk Stride",
+      "category": "locomotion",
+      "description": "Alternating 3D hip-pivoted legs, counter-swinging arms, step bounce, and tail wag."
+    },
+    "sippingTea": {
+      "label": "Sip Warm Tea",
+      "category": "prop",
+      "heldProp": "acc_matcha_cup",
+      "description": "Raises right arm to lift a 3D ceramic teacup to mouth with gentle head tilt."
+    },
+    "wateringPlant": {
+      "label": "Water Plant",
+      "category": "prop",
+      "heldProp": "prop_watering_can",
+      "description": "Reaches forward tilting the 3D cream watering can while shimmering droplets pour."
+    },
+    "napping": {
+      "label": "Cozy Nap",
+      "category": "prop",
+      "description": "Sits on cushion with legs tucked forward, head drooped, eyelids closed, and floating zZz."
+    },
+    "stretching": {
+      "label": "Big Cozy Stretch",
+      "category": "expressive",
+      "description": "Raises both arms high overhead, stretches torso tall, tilts head back, and relaxes."
+    },
+    "reading": {
+      "label": "Read Pocket Book",
+      "category": "expressive",
+      "heldProp": "prop_open_book",
+      "description": "Holds an open 3D hardcover book with both arms while eyes & head scan across pages."
+    },
+    "waving": {
+      "label": "Friendly Wave",
+      "category": "social",
+      "description": "Lifts right arm high and waves enthusiastically side-to-side with a joyful tilt."
+    },
+    "stargazing": {
+      "label": "Stargaze & Daydream",
+      "category": "expressive",
+      "description": "Tilts head up toward the skylight or crescent moon, swaying dreamily with sparkles."
+    },
+    "happyDance": {
+      "label": "Happy Little Dance",
+      "category": "social",
+      "description": "Cheerful alternating hops, pumping arms, tilted head groove, and fast tail wags."
+    }
+  },
+  "loopPatterns": {
+    "cozy_tea_ritual": {
+      "name": "Cozy Tea Ritual",
+      "description": "Unbothered slow loop: gentle stretch, warm tea sip, friendly wave, and cushion nap.",
+      "steps": [
+        { "target": "spot:home", "action": "stretching", "minSec": 3.8, "maxSec": 5.0, "sentencePool": "stretching" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 5.0, "maxSec": 6.8, "sentencePool": "sippingTea" },
+        { "target": "spot:scenic", "action": "stargazing", "minSec": 4.2, "maxSec": 5.6, "sentencePool": "daydreaming" },
+        { "target": "prop:any_cushion", "action": "napping", "minSec": 5.8, "maxSec": 7.5, "sentencePool": "napping" },
+        { "target": "spot:home", "action": "waving", "minSec": 3.6, "maxSec": 4.8, "sentencePool": "waving" }
+      ]
+    },
+    "plant_caretaker": {
+      "name": "Plant Caretaker",
+      "description": "Tends to greenhouse leaves, checks the skylight, enjoys tea, and celebrates tiny blooms.",
+      "steps": [
+        { "target": "prop:any_plant", "action": "wateringPlant", "minSec": 5.0, "maxSec": 6.5, "sentencePool": "wateringPlant" },
+        { "target": "spot:home", "action": "happyDance", "minSec": 3.6, "maxSec": 4.8, "sentencePool": "happyDance" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 4.8, "maxSec": 6.2, "sentencePool": "sippingTea" },
+        { "target": "spot:scenic", "action": "stargazing", "minSec": 4.2, "maxSec": 5.5, "sentencePool": "daydreaming" },
+        { "target": "prop:any_cushion", "action": "reading", "minSec": 5.2, "maxSec": 6.8, "sentencePool": "reading" }
+      ]
+    },
+    "bookworm_afternoon": {
+      "name": "Bookworm Afternoon",
+      "description": "Reads cozy chapters, stretches stiff shoulders, sips tea, and curls up for a rest.",
+      "steps": [
+        { "target": "spot:home", "action": "reading", "minSec": 5.4, "maxSec": 7.0, "sentencePool": "reading" },
+        { "target": "here", "action": "stretching", "minSec": 3.5, "maxSec": 4.6, "sentencePool": "stretching" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 4.8, "maxSec": 6.2, "sentencePool": "sippingTea" },
+        { "target": "prop:any_cushion", "action": "reading", "minSec": 5.2, "maxSec": 6.8, "sentencePool": "reading" },
+        { "target": "prop:any_cushion", "action": "napping", "minSec": 5.2, "maxSec": 6.8, "sentencePool": "napping" }
+      ]
+    },
+    "playful_explorer": {
+      "name": "Playful Explorer",
+      "description": "Bouncy, curious loop: waving, happy dances, tending plants, and checking out views.",
+      "steps": [
+        { "target": "spot:home", "action": "waving", "minSec": 3.5, "maxSec": 4.6, "sentencePool": "waving" },
+        { "target": "prop:any_plant", "action": "wateringPlant", "minSec": 4.6, "maxSec": 6.0, "sentencePool": "wateringPlant" },
+        { "target": "spot:scenic", "action": "happyDance", "minSec": 3.8, "maxSec": 5.0, "sentencePool": "happyDance" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 4.6, "maxSec": 6.0, "sentencePool": "sippingTea" },
+        { "target": "spot:home", "action": "stretching", "minSec": 3.6, "maxSec": 4.8, "sentencePool": "stretching" }
+      ]
+    },
+    "sleepy_lounger": {
+      "name": "Sleepy Lounger",
+      "description": "Maximum chill: big yawns & stretches, long cushion naps, and slow tea breaks.",
+      "steps": [
+        { "target": "prop:any_cushion", "action": "napping", "minSec": 6.0, "maxSec": 8.0, "sentencePool": "napping" },
+        { "target": "spot:home", "action": "stretching", "minSec": 4.0, "maxSec": 5.2, "sentencePool": "stretching" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 5.0, "maxSec": 6.5, "sentencePool": "sippingTea" },
+        { "target": "spot:scenic", "action": "stargazing", "minSec": 4.2, "maxSec": 5.5, "sentencePool": "daydreaming" }
+      ]
+    },
+    "moonlit_contemplator": {
+      "name": "Moonlit Contemplator",
+      "description": "Serene twilight rhythm: stargazing, lantern-lit reading, warm matcha, and peaceful resting.",
+      "steps": [
+        { "target": "spot:scenic", "action": "stargazing", "minSec": 5.0, "maxSec": 6.5, "sentencePool": "stargazing" },
+        { "target": "prop:any_tea", "action": "sippingTea", "minSec": 5.0, "maxSec": 6.4, "sentencePool": "sippingTea" },
+        { "target": "spot:home", "action": "reading", "minSec": 5.2, "maxSec": 6.6, "sentencePool": "reading" },
+        { "target": "prop:any_cushion", "action": "napping", "minSec": 5.6, "maxSec": 7.2, "sentencePool": "napping" },
+        { "target": "spot:home", "action": "waving", "minSec": 3.6, "maxSec": 4.8, "sentencePool": "waving" }
+      ]
+    }
+  },
+  "sentencePools": {
+    "event_streak": [
+      "🔥 {streak} days in a row! Gentle consistency looks so good on you.",
+      "{streak}-day rhythm going strong — proud of every quiet minute!",
+      "Look at that {streak}-day streak! Slow and steady really is magic.",
+      "{streak} cozy days logged! Your future self is smiling right now."
+    ],
+    "event_activity_logged": [
+      "Logged! Every tiny moment adds warmth to our little corner.",
+      "Nicely done! Even a few quiet minutes makes today brighter.",
+      "Moment saved! Take a breath and enjoy that cozy feeling.",
+      "Yes! Another little step in your own unhurried rhythm."
+    ],
+    "event_reminder": [
+      "No rush at all today — even 2 quiet minutes of a hobby counts!",
+      "Hey friend! Want to log a tiny cozy moment whenever you're ready?",
+      "Zero pressure today. Your cozy corner is here whenever you want to unwind.",
+      "Gentle nudge: a short hobby break might feel really nice right now."
+    ],
+    "event_recap_ready": [
+      "Your weekly hobby recap is ready whenever you feel like peeking!",
+      "Ooh, we gathered your cozy moments into a brand-new weekly recap!"
+    ],
+    "event_welcome_back": [
+      "Welcome back! Kettle's warm and there's zero hurry in here.",
+      "So nice seeing you again today — pull up a cushion!"
+    ],
+    "event_milestone": [
+      "Woohoo, a brand-new milestone! Doing a little happy dance for you!",
+      "You unlocked something special — our cozy room keeps growing!"
+    ],
+    "random_cute": [
+      "I hope your shoulders drop an inch right now.",
+      "If clouds were marshmallows, I'd save the fluffiest one for you.",
+      "Tiny reminder: you never have to earn rest.",
+      "You're my favorite human to sit in quiet sunbeams with.",
+      "Somewhere out there, a leaf just caught the perfect drop of light.",
+      "Drink a sip of water if you haven't lately — cozy friends stay hydrated!",
+      "Isn't it nice when nothing is urgent for five minutes?",
+      "Sending you a pocket-sized sunbeam for the rest of the day."
+    ],
+    "greeting": [
+      "Hey there! Take it nice and easy today.",
+      "Glad you popped in — our cozy corner is always open."
+    ],
+    "sippingTea": [
+      "Mmm, freshly steeped tea... no hurry at all today.",
+      "Warm mug in paw, soft light everywhere — peak peace.",
+      "Sipping slowly. Good things take their sweet time.",
+      "Just the right temperature. Want a cup too?",
+      "Every quiet sip resets the whole afternoon.",
+      "Steeping chamomile and letting the minutes drift."
+    ],
+    "wateringPlant": [
+      "A gentle shower for the monstera leaves!",
+      "Look at that brand new leaf unfurling today.",
+      "Tiny drops every day grow the strongest roots.",
+      "Happy leaves, cozy room. That's the whole recipe.",
+      "Giving the greenery a little afternoon sparkle."
+    ],
+    "napping": [
+      "Just five cozy minutes on the cushion...",
+      "Resting counts as part of the rhythm too.",
+      "Soft pillow, warm quiet... waking up refreshed.",
+      "Recharge nap in progress. Zzz...",
+      "Unwinding completely — zero guilt allowed here."
+    ],
+    "stretching": [
+      "Oooooh, big stretch! Remember to unclench your shoulders too.",
+      "Reaching all the way up — feels so good to move gently.",
+      "Quick shoulder roll and a deep breath in...",
+      "Limbering up before the next cozy hobby moment!"
+    ],
+    "reading": [
+      "Just one more cozy chapter before I put the bookmark in...",
+      "Ooh, I love this part of the story!",
+      "Flipping pages slowly — best soundtrack in the world.",
+      "Notes in the margins and nowhere else to rush.",
+      "Getting lost in a good little pocket book."
+    ],
+    "waving": [
+      "Hey there! So glad you popped in today.",
+      "Waving hello from our cozy little corner!",
+      "Cheering you on — even five quiet minutes counts.",
+      "Hi friend! What tiny joy are we savoring today?"
+    ],
+    "stargazing": [
+      "Counting constellations and slow drifting clouds...",
+      "Funny how looking up makes everything feel lighter.",
+      "Watching fireflies dance across the twilight sky.",
+      "The moonlight looks extra silver tonight."
+    ],
+    "daydreaming": [
+      "Watching sunbeams slide across the wooden floorboards...",
+      "Clouds are shaped like giant tea kettles today.",
+      "Letting my thoughts wander somewhere gentle.",
+      "Just soaking in the quiet for a moment."
+    ],
+    "happyDance": [
+      "Doing a tiny happy dance for showing up today!",
+      "Wiggle, hop, smile — celebrating the little wins!",
+      "Good vibes only on this rug!",
+      "Bouncing with cozy energy right now!"
+    ],
+    "tap": [
+      "Hehe, thanks for the head pat!",
+      "You're doing great — seriously, take it easy.",
+      "Boop! Always happy to hang out with you.",
+      "Sending you a pocketful of calm energy."
+    ]
+  },
+  "characters": {
+    "comp_yuzu": {
+      "id": "comp_yuzu",
+      "name": "Yuzu",
+      "species": "capybara",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "unbothered",
+      "tagline": "Believes every slow day is a good day.",
+      "loopPattern": "cozy_tea_ritual",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#c58d5c",
+        "belly": "#dcb48b",
+        "snout": "#e6caa5",
+        "sweater": "#8eb17d",
+        "stripe": null,
+        "scarfColor": null,
+        "earType": "round_small",
+        "tailType": "nub",
+        "happyEyes": true,
+        "leafOnHead": true
+      },
+      "sentences": {
+        "event_streak": [
+          "🔥 {streak} days straight! Even my head leaf is cheering for you!",
+          "{streak} cozy days — peak unbothered excellence."
+        ],
+        "event_reminder": [
+          "No rush today... my head leaf says even 3 quiet minutes counts."
+        ],
+        "event_activity_logged": [
+          "Logged! Celebrating with an extra-slow sip of yuzu tea."
+        ],
+        "random_cute": [
+          "Balancing this little leaf takes focus... mostly nap-based focus.",
+          "If being chill were a sport, we'd both have gold medals."
+        ],
+        "greeting": [
+          "Warm afternoon, huh? Take it easy today.",
+          "Just balancing my head leaf and enjoying the breeze."
+        ],
+        "sippingTea": [
+          "Yuzu-chamomile blend is unbeatable on a slow day.",
+          "Zero rush. Just me, my mug, and a sunbeam."
+        ],
+        "napping": [
+          "Professional relaxation expert at work... zZz."
+        ],
+        "tap": [
+          "Hehe, careful not to knock my little leaf off!",
+          "Unbothered, hydrated, and rooting for you."
+        ]
+      }
+    },
+    "comp_matcha": {
+      "id": "comp_matcha",
+      "name": "Matcha",
+      "species": "frog",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "thoughtful",
+      "tagline": "Brews chamomile whenever it rains.",
+      "loopPattern": "plant_caretaker",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#91ba7c",
+        "belly": "#eee5b8",
+        "snout": "#91ba7c",
+        "sweater": "#c9714d",
+        "stripe": "#f2e4cc",
+        "earType": "none",
+        "tailType": "none",
+        "frogEyes": true
+      },
+      "sentences": {
+        "event_streak": [
+          "Ribbit!! {streak} days in a row — your habit garden is flourishing!"
+        ],
+        "event_reminder": [
+          "Kettle's warming up if you want a quick cozy hobby break today!"
+        ],
+        "random_cute": [
+          "Frogs believe rainy days were invented specifically for tea.",
+          "Ribbit... did you know moss is basically nature's carpet?"
+        ],
+        "greeting": [
+          "Kettle's whistling! Any tiny hobby plans today?",
+          "Ribbit — the ferns grew another millimeter!"
+        ],
+        "wateringPlant": [
+          "Misting the monstera — us frogs know good humidity!",
+          "Every leaf deserves a refreshing drink today."
+        ],
+        "sippingTea": [
+          "Whisked this matcha until it was cloud-soft."
+        ],
+        "tap": [
+          "Ribbit! That tickled!"
+        ]
+      }
+    },
+    "comp_mochi": {
+      "id": "comp_mochi",
+      "name": "Mochi",
+      "species": "cat",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "sleepy",
+      "tagline": "Professional sunbeam locator since 2026.",
+      "loopPattern": "sleepy_lounger",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#e6ad6f",
+        "belly": "#f8e7cf",
+        "snout": "#f7e7d0",
+        "sweater": "#f0e5d1",
+        "stripe": null,
+        "earType": "cat",
+        "tailType": "cat",
+        "sleepyEyes": true,
+        "pinkNose": true
+      },
+      "sentences": {
+        "event_streak": [
+          "Purr... {streak} days in a row! That earns an honorary sunbeam."
+        ],
+        "event_reminder": [
+          "Mrrrow... five sleepy minutes of a hobby still counts, promise."
+        ],
+        "random_cute": [
+          "My paws are warm and my thoughts are 90% loaf.",
+          "Officially declaring today a low-gravity afternoon."
+        ],
+        "greeting": [
+          "Found the warmest sunbeam on the rug. Pull up a chair.",
+          "Purr... five minutes of a hobby beats zero, right?"
+        ],
+        "napping": [
+          "Purrrrr... officially melted into the striped cushion.",
+          "Catnap #4 of the afternoon. Highly recommended."
+        ],
+        "stretching": [
+          "Biiig kitty stretch! All four paws accounted for."
+        ],
+        "tap": [
+          "Purr... right behind the ears, please."
+        ]
+      }
+    },
+    "comp_bramble": {
+      "id": "comp_bramble",
+      "name": "Bramble",
+      "species": "hedgehog",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "bookish",
+      "tagline": "Always halfway through a mystery novel.",
+      "loopPattern": "bookworm_afternoon",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#9c6b49",
+        "belly": "#f3e4cd",
+        "snout": "#f4e4cc",
+        "sweater": "#dfd2bc",
+        "stripe": null,
+        "earType": "round_small",
+        "tailType": "nub",
+        "quills": true
+      },
+      "sentences": {
+        "greeting": [
+          "Just dog-eared my page. What chapter are you on today?"
+        ],
+        "reading": [
+          "Aha! I KNEW the greenhouse gardener had the missing key!",
+          "Nothing beats a mystery paperback and cardigan weather.",
+          "Saving the best chapter for right after tea."
+        ],
+        "tap": [
+          "Careful of the quills — they soften when I'm happy!"
+        ]
+      }
+    },
+    "comp_pip": {
+      "id": "comp_pip",
+      "name": "Pip",
+      "species": "red_panda",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "curious",
+      "tagline": "Collects pressed leaves and half-finished sketches.",
+      "loopPattern": "playful_explorer",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#c66439",
+        "belly": "#5c3a28",
+        "snout": "#f8efe2",
+        "sweater": "#7fa06a",
+        "stripe": null,
+        "darkPaws": "#4b2f21",
+        "earType": "panda",
+        "tailType": "ringed",
+        "whiteBrows": true
+      },
+      "sentences": {
+        "greeting": [
+          "Ooh, what are we tinkering with today?"
+        ],
+        "happyDance": [
+          "Found a perfectly symmetrical leaf! Happy tail wiggle!",
+          "Sketchbook's open and ideas are popping!"
+        ],
+        "tap": [
+          "Ooh! High-five! Let's make something fun!"
+        ]
+      }
+    },
+    "comp_koji": {
+      "id": "comp_koji",
+      "name": "Koji",
+      "species": "shiba",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "loyal",
+      "tagline": "Quietly proud of every tiny win you log.",
+      "loopPattern": "playful_explorer",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#df9c55",
+        "belly": "#f8ebda",
+        "snout": "#f8ebda",
+        "sweater": "#7b9963",
+        "stripe": null,
+        "earType": "cat",
+        "tailType": "curled",
+        "bandanaOnly": true,
+        "whiteBrows": true
+      },
+      "sentences": {
+        "greeting": [
+          "Tail's wagging already. Ready whenever you are!"
+        ],
+        "waving": [
+          "Hey! Just reminding you I'm super proud of you today!"
+        ],
+        "happyDance": [
+          "Tippy-taps on the oak floorboards! You showed up!"
+        ],
+        "tap": [
+          "Best head pats in the whole conservatory!"
+        ]
+      }
+    },
+    "comp_clover": {
+      "id": "comp_clover",
+      "name": "Clover",
+      "species": "bunny",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "gentle",
+      "tagline": "Waters the herbs and hums lo-fi chords.",
+      "loopPattern": "plant_caretaker",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#eed9bc",
+        "belly": "#f9efe0",
+        "snout": "#f9efe0",
+        "sweater": "#9dc290",
+        "stripe": null,
+        "earType": "lop",
+        "tailType": "puff",
+        "pinkNose": true
+      },
+      "sentences": {
+        "greeting": [
+          "The basil smells wonderful today. Take a slow breath."
+        ],
+        "wateringPlant": [
+          "Humming a soft melody while watering the sprouts...",
+          "Little drops, gentle patience — everything blooms."
+        ],
+        "tap": [
+          "My floppy ears bounced when you tapped!"
+        ]
+      }
+    },
+    "comp_pebble": {
+      "id": "comp_pebble",
+      "name": "Pebble",
+      "species": "tortoise",
+      "habitatId": "sunlit_greenhouse",
+      "personality": "patient",
+      "tagline": "Never in a hurry, always arrives.",
+      "loopPattern": "sleepy_lounger",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#a5b470",
+        "belly": "#efe1b4",
+        "snout": "#a5b470",
+        "sweater": null,
+        "earType": "none",
+        "tailType": "nub",
+        "shell": true,
+        "sleepyEyes": true
+      },
+      "sentences": {
+        "greeting": [
+          "Slow and steady wins the calmest day."
+        ],
+        "daydreaming": [
+          "My little shell sprout caught a sunbeam today."
+        ],
+        "stretching": [
+          "Unhurried stretch... no need to sprint through a hobby."
+        ],
+        "tap": [
+          "Knock knock on the shell — glad you're here."
+        ]
+      }
+    },
+    "comp_luma": {
+      "id": "comp_luma",
+      "name": "Luma",
+      "species": "otter",
+      "habitatId": "moonlit_pond",
+      "personality": "serene",
+      "tagline": "Carries a favorite smooth pebble everywhere.",
+      "loopPattern": "moonlit_contemplator",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#946a4d",
+        "belly": "#e4ccb2",
+        "snout": "#e8d3bc",
+        "sweater": null,
+        "scarfColor": "#669994",
+        "darkPaws": "#5d4131",
+        "earType": "round_small",
+        "tailType": "otter",
+        "glowPebble": true
+      },
+      "sentences": {
+        "event_streak": [
+          "✨ {streak} peaceful days! The whole pond is shimmering for you!"
+        ],
+        "event_reminder": [
+          "The lantern's lit whenever you're ready for a tiny moment today."
+        ],
+        "random_cute": [
+          "I polished my favorite river pebble extra shiny for you today.",
+          "Moonlight on water is basically nature's nightlight."
+        ],
+        "greeting": [
+          "Slow evening? Even five quiet minutes counts.",
+          "The water's mirror-calm tonight. Glad you stopped by."
+        ],
+        "stargazing": [
+          "My glowing pebble matches the crescent moon tonight.",
+          "Listening to gentle ripples along the wooden dock..."
+        ],
+        "sippingTea": [
+          "Warm matcha under lantern light hits different."
+        ],
+        "tap": [
+          "Want to hold my lucky smooth river pebble?"
+        ]
+      }
+    },
+    "comp_vesper": {
+      "id": "comp_vesper",
+      "name": "Vesper",
+      "species": "owl",
+      "habitatId": "moonlit_pond",
+      "personality": "wise",
+      "tagline": "Keeps the dock lantern lit for night owls.",
+      "loopPattern": "bookworm_afternoon",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#b69271",
+        "belly": "#eee0cc",
+        "snout": "#f5ebdc",
+        "sweater": "#485778",
+        "stripe": null,
+        "beak": "#d69f52",
+        "earType": "none",
+        "tailType": "bird",
+        "owlFace": true,
+        "sleepyEyes": true,
+        "wings": true
+      },
+      "sentences": {
+        "greeting": [
+          "Lantern's lit. Unwinding with a hobby tonight?"
+        ],
+        "reading": [
+          "Reading star charts by amber lantern glow...",
+          "Night owls do their quietest thinking after dusk."
+        ],
+        "stargazing": [
+          "Hoo... Orion is crystal clear above the pines tonight."
+        ],
+        "tap": [
+          "Hoo-hoo! A gentle nod to a fellow night owl."
+        ]
+      }
+    },
+    "comp_mizu": {
+      "id": "comp_mizu",
+      "name": "Mizu",
+      "species": "axolotl",
+      "habitatId": "moonlit_pond",
+      "personality": "cheerful",
+      "tagline": "Smiles at fireflies and celebrates tiny wins.",
+      "loopPattern": "playful_explorer",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#f5bcc9",
+        "belly": "#fbe0e6",
+        "snout": "#f5bcc9",
+        "sweater": "#7bb5a9",
+        "stripe": null,
+        "earType": "none",
+        "tailType": "otter",
+        "axolotlGills": true
+      },
+      "sentences": {
+        "greeting": [
+          "Hi!! The lily pads are extra comfy tonight!"
+        ],
+        "happyDance": [
+          "Wiggling my pink frills because you came to hang out!",
+          "Fireflies!! Every single one gets a tiny cheer!"
+        ],
+        "waving": [
+          "Hiiii!! You're doing awesome today!"
+        ],
+        "tap": [
+          "Eee!! Happy axolotl wiggle!"
+        ]
+      }
+    },
+    "comp_sora": {
+      "id": "comp_sora",
+      "name": "Sora",
+      "species": "koi",
+      "habitatId": "moonlit_pond",
+      "personality": "graceful",
+      "tagline": "Draws slow figure-eights beneath the moon.",
+      "loopPattern": "moonlit_contemplator",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#f8f0e4",
+        "belly": "#f8f0e4",
+        "snout": "#f8f0e4",
+        "sweater": null,
+        "koiSpots": "#eb844c",
+        "earType": "none",
+        "tailType": "koi",
+        "hoverFloat": true
+      },
+      "sentences": {
+        "greeting": [
+          "Follow your own gentle current tonight."
+        ],
+        "stargazing": [
+          "Drifting softly above the dock planks under starlight..."
+        ],
+        "tap": [
+          "A graceful shimmer just for you."
+        ]
+      }
+    },
+    "comp_kumo": {
+      "id": "comp_kumo",
+      "name": "Kumo",
+      "species": "tanuki",
+      "habitatId": "moonlit_pond",
+      "personality": "cozy",
+      "tagline": "Roasts sweet potatoes near the reeds.",
+      "loopPattern": "cozy_tea_ritual",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#a47f62",
+        "belly": "#dfc4a6",
+        "snout": "#e8d3ba",
+        "sweater": "#495273",
+        "stripe": null,
+        "scarfColor": "#cf7c52",
+        "maskColor": "#5c3e2c",
+        "earType": "round_small",
+        "tailType": "ringed"
+      },
+      "sentences": {
+        "greeting": [
+          "Pull up a cushion — what's on your mind tonight?"
+        ],
+        "sippingTea": [
+          "Roasted barley tea pairs perfectly with cool pond air."
+        ],
+        "tap": [
+          "Cozy scarf, full kettle, good company!"
+        ]
+      }
+    },
+    "comp_puddle": {
+      "id": "comp_puddle",
+      "name": "Puddle",
+      "species": "duckling",
+      "habitatId": "moonlit_pond",
+      "personality": "playful",
+      "tagline": "Naps on the biggest lily pad after dusk.",
+      "loopPattern": "playful_explorer",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#f4dc89",
+        "belly": "#f9e8aa",
+        "snout": "#f4dc89",
+        "sweater": "#87a87d",
+        "stripe": null,
+        "beak": "#e99453",
+        "earType": "none",
+        "tailType": "bird",
+        "lilyBeret": true,
+        "wings": true
+      },
+      "sentences": {
+        "greeting": [
+          "Quack! Ready for a cozy little session?"
+        ],
+        "happyDance": [
+          "Flap-flap waddle! Best lily pad beret on the whole pond!"
+        ],
+        "napping": [
+          "Quack... tucking my beak in for five minutes..."
+        ],
+        "tap": [
+          "Quack-quack! That made my lily beret wobble!"
+        ]
+      }
+    },
+    "comp_flicker": {
+      "id": "comp_flicker",
+      "name": "Flicker",
+      "species": "firefly",
+      "habitatId": "moonlit_pond",
+      "personality": "dreamy",
+      "tagline": "Hums softly when you're in flow state.",
+      "loopPattern": "moonlit_contemplator",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#f7d8ba",
+        "belly": "#ffe49c",
+        "snout": "#f7d8ba",
+        "sweater": "#3f4968",
+        "stripe": null,
+        "earType": "antennae",
+        "tailType": "glow_tail",
+        "fireflyHood": true,
+        "glowBelly": true
+      },
+      "sentences": {
+        "greeting": [
+          "A tiny spark is all it takes tonight."
+        ],
+        "stargazing": [
+          "My glow-tail is blinking in sync with the pond fireflies..."
+        ],
+        "tap": [
+          "Bzz-sparkle! Keep that gentle momentum glowing!"
+        ]
+      }
+    },
+    "comp_reed": {
+      "id": "comp_reed",
+      "name": "Reed",
+      "species": "heron",
+      "habitatId": "moonlit_pond",
+      "personality": "calm",
+      "tagline": "Watches reflections without checking the clock.",
+      "loopPattern": "sleepy_lounger",
+      "scale": 1.16,
+      "appearance": {
+        "fur": "#b5cbdb",
+        "belly": "#f2f0e8",
+        "snout": "#f2f0e8",
+        "sweater": null,
+        "scarfColor": "#4f7f82",
+        "beak": "#e0a149",
+        "earType": "none",
+        "tailType": "bird",
+        "heronPlume": true,
+        "wings": true
+      },
+      "sentences": {
+        "greeting": [
+          "No clock watching here. Just enjoy the moment."
+        ],
+        "stargazing": [
+          "Still water reflects the clearest stars."
+        ],
+        "tap": [
+          "Calm breeze, steady rhythm."
+        ]
+      }
+    }
+  },
+  "themes": {
+    "theme_greenhouse_day": {
+      "id": "theme_greenhouse_day",
+      "habitatId": "sunlit_greenhouse",
+      "name": "Sunlit Greenhouse (Day)",
+      "sky": "#cbe8e0",
+      "fog": "#d9eee5",
+      "hemiSky": "#fff8e6",
+      "hemiGround": "#8ea378",
+      "hemiInt": 1.05,
+      "sunColor": "#fff0cc",
+      "sunInt": 1.55,
+      "fillColor": "#dff2ff",
+      "fillInt": 0.45,
+      "sunbeamOpacity": 0.14,
+      "rain": false,
+      "exposure": 1.06
+    },
+    "theme_greenhouse_sunset": {
+      "id": "theme_greenhouse_sunset",
+      "habitatId": "sunlit_greenhouse",
+      "name": "Greenhouse · Sunset",
+      "sky": "#f4b284",
+      "fog": "#f3bf92",
+      "hemiSky": "#ffd5a8",
+      "hemiGround": "#9c6e54",
+      "hemiInt": 0.95,
+      "sunColor": "#ff9f59",
+      "sunInt": 1.70,
+      "fillColor": "#f5b8d0",
+      "fillInt": 0.42,
+      "sunbeamOpacity": 0.22,
+      "rain": false,
+      "exposure": 1.04
+    },
+    "theme_rainy_tea_room": {
+      "id": "theme_rainy_tea_room",
+      "habitatId": "sunlit_greenhouse",
+      "name": "Rainy Tea Room",
+      "sky": "#8ea8b5",
+      "fog": "#99b0bc",
+      "hemiSky": "#cfe2ec",
+      "hemiGround": "#62736d",
+      "hemiInt": 0.95,
+      "sunColor": "#d2e6f2",
+      "sunInt": 0.95,
+      "fillColor": "#b6d0e0",
+      "fillInt": 0.48,
+      "sunbeamOpacity": 0.04,
+      "rain": true,
+      "exposure": 0.98
+    },
+    "theme_greenhouse_golden_master": {
+      "id": "theme_greenhouse_golden_master",
+      "habitatId": "sunlit_greenhouse",
+      "name": "Golden Hour Conservatory",
+      "sky": "#fbe0a2",
+      "fog": "#f9e4b4",
+      "hemiSky": "#fff2c2",
+      "hemiGround": "#a6895b",
+      "hemiInt": 1.05,
+      "sunColor": "#ffd36e",
+      "sunInt": 1.75,
+      "fillColor": "#ffeec2",
+      "fillInt": 0.50,
+      "sunbeamOpacity": 0.24,
+      "rain": false,
+      "exposure": 1.08
+    },
+    "theme_pond_night": {
+      "id": "theme_pond_night",
+      "habitatId": "moonlit_pond",
+      "name": "Moonlit Pond (Night)",
+      "sky": "#16223d",
+      "fog": "#1a2845",
+      "hemiSky": "#6d8bc7",
+      "hemiGround": "#26324a",
+      "hemiInt": 0.78,
+      "sunColor": "#b8d4ff",
+      "sunInt": 0.85,
+      "fillColor": "#ffbe73",
+      "fillInt": 0.42,
+      "lanternInt": 3.4,
+      "exposure": 1.06
+    },
+    "theme_pond_dawn": {
+      "id": "theme_pond_dawn",
+      "habitatId": "moonlit_pond",
+      "name": "Pond · Pastel Dawn",
+      "sky": "#453b66",
+      "fog": "#584c78",
+      "hemiSky": "#e6b5d8",
+      "hemiGround": "#463f59",
+      "hemiInt": 0.92,
+      "sunColor": "#ffcbe2",
+      "sunInt": 1.05,
+      "fillColor": "#ffc78a",
+      "fillInt": 0.45,
+      "lanternInt": 2.8,
+      "exposure": 1.08
+    },
+    "theme_lantern_teahouse": {
+      "id": "theme_lantern_teahouse",
+      "habitatId": "moonlit_pond",
+      "name": "Lantern Teahouse",
+      "sky": "#241d2e",
+      "fog": "#2f2336",
+      "hemiSky": "#ffcf94",
+      "hemiGround": "#3b2a26",
+      "hemiInt": 0.84,
+      "sunColor": "#ffbc70",
+      "sunInt": 0.92,
+      "fillColor": "#ffa652",
+      "fillInt": 0.52,
+      "lanternInt": 4.5,
+      "exposure": 1.08
+    },
+    "theme_pond_starlight_master": {
+      "id": "theme_pond_starlight_master",
+      "habitatId": "moonlit_pond",
+      "name": "Starlight Sanctuary",
+      "sky": "#101c42",
+      "fog": "#152552",
+      "hemiSky": "#8cb3ff",
+      "hemiGround": "#223059",
+      "hemiInt": 0.85,
+      "sunColor": "#c2ddff",
+      "sunInt": 0.95,
+      "fillColor": "#a8c8ff",
+      "fillInt": 0.48,
+      "lanternInt": 3.6,
+      "exposure": 1.10
+    }
+  },
+  "items": [
+    {
+      "id": "prop_tea_table",
+      "name": "Oak Tea Table",
+      "category": "smart_prop",
+      "habitatId": "sunlit_greenhouse",
+      "description": "Low round oak table with ceramic daisy teapot, removable teacup, and rising steam puffs."
+    },
+    {
+      "id": "prop_monstera",
+      "name": "Terracotta Monstera",
+      "category": "smart_prop",
+      "habitatId": "sunlit_greenhouse",
+      "description": "Rolled-rim terracotta pot with 7 individually pivoted leaves that wiggle when watered."
+    },
+    {
+      "id": "prop_cushion",
+      "name": "Striped Floor Cushion",
+      "category": "smart_prop",
+      "habitatId": "sunlit_greenhouse",
+      "description": "Tufted cream/terracotta/sage round cushion with 4 corner tassels that squishes when napped on."
+    },
+    {
+      "id": "prop_pond_tea_tray",
+      "name": "Dock Tea Tray",
+      "category": "smart_prop",
+      "habitatId": "moonlit_pond",
+      "description": "Low dark-wood dock tray with mini glowing lantern, removable matcha cup, and steam."
+    },
+    {
+      "id": "prop_pond_cushion",
+      "name": "Twilight Pond Cushion",
+      "category": "smart_prop",
+      "habitatId": "moonlit_pond",
+      "description": "Quilted indigo & teal moonlit floor cushion with cream center tuft that squishes on nap."
+    },
+    {
+      "id": "acc_knit_beanie",
+      "name": "Terracotta Knit Beanie",
+      "category": "accessory",
+      "socket": "head_socket",
+      "description": "Ribbed terracotta wool dome with rolled cuff and cream pom-pom."
+    },
+    {
+      "id": "acc_round_glasses",
+      "name": "Round Bronze Glasses",
+      "category": "accessory",
+      "socket": "head_socket",
+      "description": "Thin antique-bronze circular frames with translucent glass lenses."
+    },
+    {
+      "id": "acc_plaid_scarf",
+      "name": "Cozy Plaid Scarf",
+      "category": "accessory",
+      "socket": "neck_socket",
+      "description": "Striped knitted wool neck wrap with draped front tail."
+    },
+    {
+      "id": "acc_matcha_cup",
+      "name": "Ceramic Matcha Cup",
+      "category": "accessory",
+      "socket": "held_prop_socket",
+      "description": "Glossy stoneware mug filled with frothy matcha green tea."
+    },
+    {
+      "id": "acc_paper_lantern",
+      "name": "Mini Paper Lantern",
+      "category": "accessory",
+      "socket": "held_prop_socket",
+      "description": "Handheld glowing warm-amber paper lantern with dark wood caps."
+    },
+    {
+      "id": "prop_watering_can",
+      "name": "Cream Watering Can",
+      "category": "action_prop",
+      "socket": "held_prop_socket",
+      "description": "Enamel cream watering can with brass rose nozzle and animated water droplets."
+    },
+    {
+      "id": "prop_open_book",
+      "name": "Cozy Pocket Book",
+      "category": "action_prop",
+      "socket": "both_hands",
+      "description": "Hardcover terracotta book with splayed cream pages held during the reading action."
+    }
+  ]
+}

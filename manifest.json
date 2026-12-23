@@ -1,0 +1,10 @@
+{
+  "name": "Hobby Tracker",
+  "short_name": "HobbyTracker",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#9DB5A2",
+  "description": "A chill, low-pressure hobby tracker with talking companions and cozy habitats.",
+  "orientation": "portrait-primary"
+}
